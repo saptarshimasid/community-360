@@ -21,6 +21,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { PageTransition } from "@/components/shared/motion";
 import type { ShellUser } from "@/components/layout/admin-shell";
 import { apiFetch } from "@/lib/api-client";
 import { cn, getInitials } from "@/lib/utils";
@@ -158,7 +159,7 @@ export function ResidentShell({
         </header>
 
         <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
-          {children}
+          <PageTransition key={pathname}>{children}</PageTransition>
         </main>
       </div>
 

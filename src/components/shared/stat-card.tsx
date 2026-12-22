@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,13 @@ export function StatCard({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(11,37,69,0.04)] transition-shadow hover:shadow-md min-w-0">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -2 }}
+      className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(11,37,69,0.04)] transition-shadow hover:shadow-md min-w-0"
+    >
       <div className="flex items-start justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
           <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">{label}</p>
@@ -44,11 +51,11 @@ export function StatCard({
             </p>
           )}
         </div>
-        <div className={cn("rounded-xl p-2 sm:p-2.5 shrink-0", accentMap[accent])}>
+        <div className={cn("rounded-xl p-2 sm:p-2.5 shrink-0 transition-transform", accentMap[accent])}>
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { PageTransition } from "@/components/shared/motion";
 import { apiFetch } from "@/lib/api-client";
 import { cn, getInitials } from "@/lib/utils";
 import { formatISTDateTime } from "@/lib/format";
@@ -569,7 +570,7 @@ export function AdminShell({
         </div>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
-          {children}
+          <PageTransition key={pathname}>{children}</PageTransition>
         </main>
       </div>
     </div>

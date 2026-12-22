@@ -15,6 +15,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { PageTransition } from "@/components/shared/motion";
 import type { ShellUser } from "@/components/layout/admin-shell";
 import { apiFetch } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
@@ -87,7 +88,9 @@ export function GuardShell({
         </div>
       </header>
 
-      <main className="flex-1 p-4 max-w-4xl w-full mx-auto">{children}</main>
+      <main className="flex-1 p-4 max-w-4xl w-full mx-auto">
+        <PageTransition key={pathname}>{children}</PageTransition>
+      </main>
 
       <nav className="fixed bottom-0 inset-x-0 z-30 grid grid-cols-6 border-t border-slate-200 bg-white shadow-lg">
         {GUARD_LINKS.map((item) => {

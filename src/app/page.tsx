@@ -12,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/layout/public-chrome";
+import { FadeIn, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 
 const HIGHLIGHTS = [
@@ -58,7 +59,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.22),transparent_55%)]" />
           <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
+              <FadeIn className="lg:col-span-7" y={20}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1 text-xs font-medium text-teal-200">
                   <Smartphone className="h-3.5 w-3.5" />
                   Built for Indian RWAs, Apartments & Gated Communities
@@ -100,10 +101,10 @@ export default function HomePage() {
                     <CheckCircle2 className="h-4 w-4 text-teal-400" /> Strict Multi-Society Isolation
                   </span>
                 </div>
-              </div>
+              </FadeIn>
 
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-white/15 bg-white/8 p-5 backdrop-blur-md shadow-2xl">
+              <FadeIn className="lg:col-span-5" delay={0.14} y={24}>
+                <div className="rounded-2xl border border-white/15 bg-white/8 p-5 backdrop-blur-md shadow-2xl animate-float-slow">
                   <div className="flex items-center justify-between pb-4 border-b border-white/10">
                     <div>
                       <p className="text-xs text-slate-300">Greenwood Heights · Bengaluru</p>
@@ -140,14 +141,14 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </FadeIn>
             </div>
           </div>
         </section>
 
         {/* Feature grid */}
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <FadeIn onScroll className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-600">
               Complete Operating System
             </p>
@@ -158,28 +159,27 @@ export default function HomePage() {
               Replace fragmented paper registers, Excel sheets, and WhatsApp broadcasts
               with auditable workflows engineered for scale.
             </p>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          </FadeIn>
+          <StaggerGrid onScroll className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all hover:border-teal-200 hover:shadow-md"
-                >
-                  <div className="inline-flex rounded-xl bg-navy-50 p-2.5 text-navy-900">
-                    <Icon className="h-5 w-5" />
+                <StaggerItem key={item.title}>
+                  <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-teal-200 hover:shadow-md">
+                    <div className="inline-flex rounded-xl bg-navy-50 p-2.5 text-navy-900">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 text-base font-semibold text-navy-900">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-navy-900">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </section>
 
         {/* Role portals CTA */}
