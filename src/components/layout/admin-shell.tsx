@@ -240,7 +240,7 @@ export function AdminShell({
         )}
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <nav className="scrollbar-dark flex-1 overflow-y-auto px-3 py-4 space-y-5">
         {ADMIN_NAV_GROUPS.map((group) => (
           <div key={group.label}>
             {(!collapsed || isMobile) && (
