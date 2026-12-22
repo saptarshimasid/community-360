@@ -100,10 +100,10 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
   {
     label: "Operations & Governance",
     items: [
-      { label: "Vendors", href: "/admin/vendors", icon: Building2, phase: 5 },
-      { label: "Assets", href: "/admin/assets", icon: Package, phase: 5 },
-      { label: "Inventory", href: "/admin/inventory", icon: Package, phase: 5 },
-      { label: "Documents", href: "/admin/documents", icon: FileText, phase: 5 },
+      { label: "Vendors", href: "/admin/vendors", icon: Building2 },
+      { label: "Assets", href: "/admin/assets", icon: Package },
+      { label: "Inventory", href: "/admin/inventory", icon: Package },
+      { label: "Documents", href: "/admin/documents", icon: FileText },
       { label: "Roles & RBAC", href: "/admin/roles", icon: ShieldCheck },
       { label: "Settings", href: "/admin/settings", icon: Settings },
     ],

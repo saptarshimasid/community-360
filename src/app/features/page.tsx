@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 const PHASES = [
   {
     phase: "Phase 1 — Foundation",
-    status: "Implemented",
+    status: "Live",
     variant: "success" as const,
     items: [
       "Multi-society hierarchy (Society → Tower → Floor → Flat)",
@@ -19,35 +19,35 @@ const PHASES = [
   },
   {
     phase: "Phase 2 — Core Society Operations",
-    status: "Roadmap",
-    variant: "navy" as const,
+    status: "Live",
+    variant: "success" as const,
     items: [
-      "Visitor pre-approval QR codes & 6-digit access codes",
+      "Visitor pre-approval 6-digit access codes & gate verification",
       "Guard check-in/out & delivery parcel OTPs",
-      "Domestic help attendance & passes",
-      "Vehicles, parking stickers & notices with read receipts",
+      "Domestic help pass lookup & vehicle registry",
+      "Notices & announcements with pin/delete & read counts",
     ],
   },
   {
     phase: "Phase 3 — Finance & Accounting",
-    status: "Roadmap",
-    variant: "navy" as const,
+    status: "Live",
+    variant: "success" as const,
     items: [
-      "Rule-based monthly maintenance billing (fixed, area, flat-type)",
-      "Razorpay/Cashfree webhook-verified UPI & card payments",
-      "Offline payment approval workflow & official receipts",
-      "Double-entry ledger, cashbook, bankbook, expenses & GST reports",
+      "Rule-based monthly maintenance billing (fixed & per-sq.ft)",
+      "Bulk monthly invoice generation & payment receipts",
+      "Offline payment submission & treasurer verification workflow",
+      "Chart of accounts, immutable ledger, expenses & CSV reports",
     ],
   },
   {
     phase: "Phase 4–5 — Community & Operations",
-    status: "Roadmap",
-    variant: "navy" as const,
+    status: "Live",
+    variant: "success" as const,
     items: [
-      "Help desk SLA tickets, amenity booking & overlap prevention",
-      "Polls, elections, meetings & community discussion groups",
-      "Staff shifts/attendance, vendors, assets, AMC reminders & inventory",
-      "Secure document vault & emergency SOS workflows",
+      "Help desk tickets, amenity booking with overlap prevention",
+      "Polls & surveys (1 vote per flat), meetings & archived minutes",
+      "Staff & daily attendance, vendors, assets, AMC dates & inventory",
+      "Society document vault & Emergency SOS broadcast alerts",
     ],
   },
 ];
