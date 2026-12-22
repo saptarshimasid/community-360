@@ -34,7 +34,11 @@ export function Preloader() {
         <motion.div
           key="c360-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{
+            opacity: 0,
+            pointerEvents: "none",
+            transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+          }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-navy-950 text-white px-6"
           role="status"
           aria-live="polite"

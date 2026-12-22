@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   BarChart3,
   Bell,
@@ -17,6 +17,7 @@ import {
   FileText,
   Home,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Megaphone,
   Menu,
@@ -139,11 +140,19 @@ export function AdminShell({
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [switchingSociety, setSwitchingSociety] = useState(false);
+
+  // Close mobile drawer and clear pending highlight AFTER route change completes,
+  // so clicking a sidebar <Link> never unmounts itself before Next.js handles navigation.
+  useEffect(() => {
+    setMobileOpen(false);
+    setPendingHref(null);
+  }, [pathname]);
 
   const { data: notifData, refetch: refetchNotifs } = useQuery({
     queryKey: ["notifications"],
@@ -228,7 +237,7 @@ export function AdminShell({
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="hidden lg:flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+            className="hidden lg:flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {collapsed ? (
@@ -252,22 +261,36 @@ export function AdminShell({
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const active =
-                  pathname === item.href ||
-                  (item.href !== "/admin/dashboard" && pathname.startsWith(item.href));
+                  pendingHref
+                    ? pendingHref === item.href
+                    : pathname === item.href ||
+                      (item.href !== "/admin/dashboard" && pathname.startsWith(item.href));
+                const isPending = pendingHref === item.href && pathname !== item.href;
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      prefetch={true}
+                      onClick={() => {
+                        if (item.href !== pathname) {
+                          setPendingHref(item.href);
+                        } else if (isMobile) {
+                          setMobileOpen(false);
+                        }
+                      }}
                       title={collapsed && !isMobile ? item.label : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                        "relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm font-medium transition-colors select-none touch-manipulation cursor-pointer",
                         active
                           ? "bg-teal-600 text-white shadow-sm"
-                          : "text-slate-300 hover:bg-white/8 hover:text-white"
+                          : "text-slate-300 hover:bg-white/10 hover:text-white"
                       )}
                     >
-                      <Icon className="h-4 w-4 shrink-0" />
+                      {isPending ? (
+                        <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                      ) : (
+                        <Icon className="h-4 w-4 shrink-0" />
+                      )}
                       {(!collapsed || isMobile) && (
                         <>
                           <span className="truncate flex-1">{item.label}</span>
@@ -308,7 +331,7 @@ export function AdminShell({
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:fixed lg:inset-y-0 lg:z-30 lg:flex lg:flex-col transition-all duration-200",
+          "hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:flex-col pointer-events-auto transition-all duration-200",
           collapsed ? "lg:w-[72px]" : "lg:w-[256px]"
         )}
       >

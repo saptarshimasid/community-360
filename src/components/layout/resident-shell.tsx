@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   CalendarDays,
@@ -11,6 +11,7 @@ import {
   CreditCard,
   FileText,
   Home,
+  Loader2,
   LogOut,
   MessageSquare,
   Package,
@@ -62,8 +63,13 @@ export function ResidentShell({
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const canSwitchToAdmin =
     user.isSuperAdmin || user.roles.some((r) => ADMIN_PORTAL_ROLES.has(r));
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
 
   async function handleLogout() {
     await apiFetch("/api/v1/auth/logout", { method: "POST" });
@@ -75,7 +81,7 @@ export function ResidentShell({
   return (
     <div className="min-h-screen bg-canvas flex">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-200 bg-white">
+      <aside className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 pointer-events-auto border-r border-slate-200 bg-white">
         <div className="h-16 flex items-center px-5 border-b border-slate-100">
           <BrandLogo href="/resident/dashboard" />
         </div>
@@ -90,13 +96,18 @@ export function ResidentShell({
         <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
           {SIDE_LINKS.map((item) => {
             const Icon = item.icon;
-            const active = pathname === item.href;
+            const active = pendingHref ? pendingHref === item.href : pathname === item.href;
+            const isPending = pendingHref === item.href && pathname !== item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
+                onClick={() => {
+                  if (item.href !== pathname) setPendingHref(item.href);
+                }}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors select-none touch-manipulation cursor-pointer",
                   active
                     ? "bg-navy-900 text-white"
                     : item.href === "/resident/emergency"
@@ -104,7 +115,11 @@ export function ResidentShell({
                       : "text-slate-700 hover:bg-slate-100"
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                {isPending ? (
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                ) : (
+                  <Icon className="h-4 w-4 shrink-0" />
+                )}
                 <span>{item.label}</span>
               </Link>
             );
